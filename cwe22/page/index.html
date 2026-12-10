@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thực hành Path Traversal (CWE-22)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="simulation-data.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="subject">Bảo mật và an toàn thông tin</p>
+      <h1>Thực hành Path Traversal <span>(CWE-22)</span></h1>
+      <p>Xem điểm cá nhân, mô phỏng tình huống lộ bảng điểm toàn lớp và kiểm chứng bản vá. Bài thực hành dùng dữ liệu giả lập.</p>
+    </header>
+
+    <section class="lab" id="demo" aria-label="Bài thực hành tải tệp">
+      <div class="actions">
+        <h2>Các bước thực hành</h2>
+        <ol class="steps">
+          <li><button type="button" data-step="public" aria-current="step">Xem điểm cá nhân <code>report.txt</code></button></li>
+          <li><button type="button" data-step="simulation">Mô phỏng lộ điểm toàn lớp <code>secret.txt</code></button></li>
+          <li><button type="button" data-step="verification">Kiểm chứng API đã vá <code>report.txt · secret.txt</code></button></li>
+        </ol>
+        <p id="static-note" hidden>Mở trang qua Express để chạy các yêu cầu thật đến API.</p>
+        <noscript><p>Bật JavaScript để chạy bài thực hành.</p></noscript>
+      </div>
+
+      <div class="output" id="api-check">
+        <div role="status" aria-atomic="true">
+          <p class="result-mode" id="result-mode" hidden></p>
+          <h2 id="result-title">Kết quả</h2>
+          <p id="result-description">Bấm bước 1 để xem phiếu điểm của sinh viên mẫu SV001.</p>
+          <dl class="exchange" id="result-exchange" hidden>
+            <dt>Yêu cầu</dt>
+            <dd><code id="result-request"></code></dd>
+            <dt>Phản hồi</dt>
+            <dd><code id="result-response"></code></dd>
+          </dl>
+          <pre id="result-body" hidden></pre>
+        </div>
+        <div class="result-actions">
+          <a id="download" href="public/report.txt" download="report.txt">Tải phiếu điểm cá nhân</a>
+          <button type="button" id="next-step" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <details>
+      <summary>Vì sao xảy ra CWE-22 và bản vá chặn ở đâu?</summary>
+      <p>Trong bài thực hành, phiếu điểm mẫu <code>report.txt</code> được phép tải từ <code>page/public/</code>. Bảng điểm toàn lớp nằm trong <code>private/secret.txt</code>. Nếu máy chủ dùng dữ liệu từ người dùng để tạo đường dẫn mà thiếu kiểm tra phạm vi, nó có thể đọc nhầm bảng điểm toàn lớp.</p>
+      <p>API đã vá kiểm tra tham số <code>file</code> trước khi đọc tệp. API chỉ gửi <code>report.txt</code> từ thư mục gốc cố định. Yêu cầu tải <code>secret.txt</code> nhận HTTP 400.</p>
+    </details>
+
+    <footer>
+      <a href="https://cwe.mitre.org/data/definitions/22.html">MITRE CWE-22</a>
+      <a href="https://community.owasp.org/attacks/Path_Traversal">OWASP Path Traversal</a>
+    </footer>
+  </main>
+</body>
+</html>
