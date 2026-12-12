@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Relay — Không gian vận hành</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Đến nội dung chính</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Relay</div>
+      <span class="workspace-label">Không gian vận hành</span>
+      <span class="environment">Dữ liệu mô phỏng</span>
+    </div>
+  </header>
+
+  <div class="shell layout">
+    <aside class="sidebar">
+      <nav aria-label="Không gian vận hành">
+        <p class="nav-heading">Công cụ</p>
+        <button type="button" data-view="partners" aria-current="page">Đồng bộ đối tác</button>
+        <button type="button" data-view="channels">Kênh trực tiếp</button>
+        <button type="button" data-view="documents">Kho tài liệu</button>
+      </nav>
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">VH</span>
+        <div><strong>Nhóm vận hành</strong><small>Quyền thành viên</small></div>
+      </div>
+    </aside>
+
+    <main id="workspace" tabindex="-1">
+      <header class="page-heading">
+        <h1 id="page-title">Đồng bộ đối tác</h1>
+        <p id="page-summary">Nhập danh mục sản phẩm từ đối tác vào không gian làm việc.</p>
+      </header>
+
+      <div class="columns">
+        <section class="panel" aria-labelledby="form-title">
+          <h2 id="form-title">Nguồn dữ liệu</h2>
+          <form id="workflow">
+            <label id="sample-label" for="sample">Chọn lô dữ liệu</label>
+            <select id="sample" aria-describedby="sample-note" disabled></select>
+            <p class="field-note" id="sample-note"></p>
+            <button class="primary" id="run" type="submit" disabled>Đồng bộ danh mục</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="result-title">
+          <div class="panel-heading">
+            <h2 id="result-title">Kết quả</h2>
+            <span id="status" class="status">Chưa thực hiện</span>
+          </div>
+          <p class="result-summary" id="result-summary" role="status">Đang tải các mẫu…</p>
+          <dl class="result-fields" id="result-fields" hidden></dl>
+        </section>
+      </div>
+
+      <details class="panel technical" id="explanation" hidden>
+        <summary>Xem nguyên nhân và mã xử lý</summary>
+        <div class="explanation-body">
+          <h2 id="cve-title"></h2>
+          <p id="root-cause"></p>
+          <p><code id="source-file"></code></p>
+          <pre><code id="source-code"></code></pre>
+          <p><a id="advisory" target="_blank" rel="noopener noreferrer">Thông báo bảo mật chính thức</a></p>
+        </div>
+      </details>
+    </main>
+  </div>
+</body>
+</html>

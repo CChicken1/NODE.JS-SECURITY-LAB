@@ -1,0 +1,10 @@
+{
+  "name": "nodejs-security-lab-relay",
+  "version": "1.0.0",
+  "description": "Local classroom demo for three Node.js and Next.js security scenarios",
+  "scripts": {
+    "start": "node presentation/server.js",
+    "demo": "node presentation/server.js"
+  },
+  "license": "MIT"
+}
