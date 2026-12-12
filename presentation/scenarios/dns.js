@@ -18,17 +18,21 @@ const samples = [
     note: 'Lô được gửi để đối soát danh mục.',
     hasControlCharacters: true,
     isRegisteredPartner: false,
-    result: {
-      tone: 'warning',
-      status: 'Sai nguồn dữ liệu',
-      summary: 'Thao tác đồng bộ trả về thông tin của một dịch vụ nội bộ.',
-      fields: [['Nguồn trả về', 'Dịch vụ quản trị nội bộ'], ['Bản ghi mô phỏng', 'Trạng thái bảo trì: đang chuẩn bị']],
-    },
   },
 ];
 
+const rejected = {
+  tone: 'positive',
+  status: 'Đã từ chối',
+  summary: 'Kiểm tra đầu vào phát hiện tên máy chủ không hợp lệ hoặc nguồn chưa đăng ký.',
+  fields: [['Nguồn đã liên hệ', 'Không có'], ['Dữ liệu nội bộ trả về', 'Không có']],
+};
+
 function run(sample) {
-  // Phát lại kết quả đã ghi cho mẫu, gồm cả trường hợp trả sai nguồn.
+  // Kiểm tra tên máy chủ và nguồn trước khi cho phép đồng bộ.
+  if (sample.hasControlCharacters || !sample.isRegisteredPartner) {
+    return rejected;
+  }
   return sample.result;
 }
 

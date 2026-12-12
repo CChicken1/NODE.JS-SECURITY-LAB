@@ -16,17 +16,22 @@ const samples = [
     label: 'Phiếu đối soát',
     note: 'Phiếu được gửi để rà soát số liệu.',
     ownerGroup: 'finance',
-    result: {
-      tone: 'warning',
-      status: 'Truy cập ngoài quyền',
-      summary: 'Một thành viên nhóm vận hành nhận được tài liệu thuộc nhóm khác.',
-      fields: [['Nhóm sở hữu', 'Tài chính'], ['Trích đoạn mô phỏng', 'Dự toán quý sau đang chờ duyệt.']],
-    },
   },
 ];
 
+const viewerGroup = 'operations';
+const rejected = {
+  tone: 'positive',
+  status: 'Đã từ chối',
+  summary: 'Ứng dụng kiểm tra nhóm sở hữu và từ chối mở tài liệu.',
+  fields: [['Tài liệu đã mở', 'Không có'], ['Dữ liệu nhóm khác trả về', 'Không có']],
+};
+
 function run(sample) {
-  // Phát lại kết quả đã ghi cho mẫu, gồm cả trường hợp tài liệu ngoài quyền.
+  // Dùng nhóm của phiên mô phỏng để kiểm tra quyền trước khi mở tài liệu.
+  if (sample.ownerGroup !== viewerGroup) {
+    return rejected;
+  }
   return sample.result;
 }
 

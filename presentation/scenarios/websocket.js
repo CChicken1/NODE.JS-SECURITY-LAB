@@ -18,17 +18,23 @@ const samples = [
     note: 'Kênh dùng trong phiên đối soát dữ liệu.',
     origin: 'https://monitoring.example',
     route: '/events/monitoring',
-    result: {
-      tone: 'warning',
-      status: 'Sai đích kết nối',
-      summary: 'Yêu cầu mở kênh đi đến một dịch vụ nội bộ ngoài danh sách cho phép.',
-      fields: [['Đích đã kết nối', 'Dịch vụ giám sát nội bộ'], ['Bản ghi mô phỏng', 'Hàng đợi nội bộ: 3 tác vụ']],
-    },
   },
 ];
 
+const workerOrigin = 'https://relay.example';
+const allowedRoutes = new Set(['/events/orders']);
+const rejected = {
+  tone: 'positive',
+  status: 'Đã từ chối',
+  summary: 'Đích kết nối nằm ngoài origin hoặc tuyến được cấu hình.',
+  fields: [['Đích đã kết nối', 'Không có'], ['Dữ liệu nội bộ trả về', 'Không có']],
+};
+
 function run(sample) {
-  // Phát lại kết quả đã ghi cho mẫu, gồm cả trường hợp kết nối sai đích.
+  // Xác thực origin và tuyến đích trước khi cho phép mở kênh.
+  if (sample.origin !== workerOrigin || !allowedRoutes.has(sample.route)) {
+    return rejected;
+  }
   return sample.result;
 }
 

@@ -8,7 +8,7 @@ const scenarios = {
 };
 
 const host = '127.0.0.1';
-const port = 3100;
+const port = 3101;
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
