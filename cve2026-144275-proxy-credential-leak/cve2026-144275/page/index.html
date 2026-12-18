@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thực hành Rò rỉ Proxy Credentials (CVE-2026-144275)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="simulation-data.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="subject">Bảo mật và an toàn thông tin · CWE-209</p>
+      <h1>Rò rỉ Proxy Credentials <span>(CVE-2026-144275)</span></h1>
+      <p>Kiểm thử cấu hình proxy hợp lệ, tái hiện lỗi rò rỉ mật khẩu qua <code>ERR_PROXY_INVALID_CONFIG</code> và kiểm chứng bản vá <code>redactProxyUrl()</code>. Bài thực hành dùng thông tin xác thực giả lập.</p>
+    </header>
+
+    <section class="lab" id="demo" aria-label="Bài thực hành rò rỉ thông tin xác thực proxy">
+      <div class="actions">
+        <h2>Các bước thực hành</h2>
+        <ol class="steps">
+          <li><button type="button" data-step="normal" aria-current="step">Cấu hình proxy hợp lệ <code>http://svc-ci:***@proxy...</code></button></li>
+          <li><button type="button" data-step="exploit">Tái hiện lỗi nhánh fallback <code>ERR_PROXY_INVALID_CONFIG</code></button></li>
+          <li><button type="button" data-step="verification">Kiểm chứng bản vá &amp; PoC Node.js <code>redactProxyUrl()</code></button></li>
+        </ol>
+        <div class="payload-box">
+          <label for="proxy-input">Chuỗi proxy URL giả lập thử nghiệm:</label>
+          <input id="proxy-input" type="text" value="svc-ci:T0ken/With/Slash@proxy.corp.local:3128" spellcheck="false">
+        </div>
+        <p id="static-note" hidden>Mở trang qua Express để chạy các yêu cầu thật đến API.</p>
+        <noscript><p>Bật JavaScript để chạy bài thực hành.</p></noscript>
+      </div>
+
+      <div class="output" id="api-check">
+        <div role="status" aria-atomic="true">
+          <p class="result-mode" id="result-mode" hidden></p>
+          <h2 id="result-title">Kết quả</h2>
+          <p id="result-description">Bấm bước 1 để kiểm tra hành vi chuẩn khi URL proxy đúng định dạng WHATWG URL.</p>
+          <dl class="exchange" id="result-exchange" hidden>
+            <dt>Yêu cầu</dt>
+            <dd><code id="result-request"></code></dd>
+            <dt>Phản hồi</dt>
+            <dd><code id="result-response"></code></dd>
+          </dl>
+          <pre id="result-body" hidden></pre>
+        </div>
+        <div class="result-actions">
+          <a id="download" href="public/config-guide.txt" download="config-guide.txt">Tải hướng dẫn cấu hình proxy</a>
+          <button type="button" id="next-step" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <details>
+      <summary>Vì sao xảy ra CVE-2026-144275 và bản vá chặn ở đâu?</summary>
+      <p>Khi cấu hình <code>http_proxy</code> hoặc <code>ProxyAgent</code> với URL không hợp lệ (ví dụ thiếu scheme <code>http://</code> và mật khẩu chứa dấu <code>/</code> chưa mã hoá như <code>svc-ci:T0ken/With/Slash@proxy.corp.local:3128</code>), hàm <code>new URL()</code> ném lỗi và đẩy luồng xử lý vào nhánh fallback của <code>redactProxyUrl()</code>.</p>
+      <p>Ở các phiên bản Node.js chưa vá (<code>&lt; 22.24.0</code>, <code>&lt; 24.24.0</code>, <code>&lt; 26.15.0</code>), quy tắc khử nhạy cảm chỉ tìm chuỗi nằm giữa <code>//</code> và <code>@</code> không chứa <code>/</code>, khiến mật khẩu giả bị in nguyên văn ra thông báo <code>ERR_PROXY_INVALID_CONFIG</code> (CWE-209). Bản vá đã khử toàn bộ phần credentials trước <code>@</code> bất kể định dạng URL lỗi.</p>
+    </details>
+
+    <footer>
+      <a href="https://cwe.mitre.org/data/definitions/209.html">MITRE CWE-209</a>
+      <a href="https://nodejs.org/en/blog/vulnerability">Node.js Security Releases</a>
+    </footer>
+  </main>
+</body>
+</html>

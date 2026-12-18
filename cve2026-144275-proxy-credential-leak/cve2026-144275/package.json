@@ -1,0 +1,15 @@
+{
+  "name": "cve2026-144275-proxy-credential-leak",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.0.0"
+  }
+}

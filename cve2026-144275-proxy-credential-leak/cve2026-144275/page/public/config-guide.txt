@@ -1,0 +1,8 @@
+HƯỚNG DẪN CẤU HÌNH PROXY AN TOÀN — DỮ LIỆU GIẢ LẬP
+
+Môn: Bảo mật và an toàn thông tin
+Mã lỗi: CVE-2026-144275 (CWE-209)
+
+1. Luôn ghi đầy đủ scheme (ví dụ: http:// hoặc https://).
+2. Mã hoá URL (percent-encoding) cho các ký tự đặc biệt trong mật khẩu như /, \, ?, #.
+3. Sử dụng Node.js phiên bản đã vá: >= 22.24.0, >= 24.24.0 hoặc >= 26.15.0.
