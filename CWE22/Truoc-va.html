@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AT01 • Trước vá | Mô phỏng</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1080px,94%);background:#f1f4f9;color:#192f48;font:16px/1.55 system-ui;padding:28px 0}
+header,section,article{border-radius:18px;background:white;padding:22px;margin-bottom:16px;border:1px solid #dae3ed;min-width:0}
+header{background:#102c46;color:white}small{font-weight:700;letter-spacing:1px}header small{color:#86e4cf}h1{font-size:clamp(28px,5vw,46px);margin:8px 0}h2{font-size:19px;margin:0 0 10px}p{margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}button,a{font:inherit;cursor:pointer;background:#ecf3fa;color:#183952;padding:12px;border:1px solid transparent;border-radius:10px;text-align:left}button:hover,button[aria-pressed=true]{border-color:#087467;background:#def6ef}b,button span{display:block}button span{font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 Consolas,monospace;background:#f3f6fa;padding:12px;border-radius:10px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px}td,th{padding:9px;text-align:left;border-bottom:1px solid #dde6ef}th{background:#eef3fa}tr.focus{background:#fff1ce}strong{color:#006758}.warn{color:#ae341d}a{display:inline-block;background:#006758;color:white}a[hidden]{display:none}summary{cursor:pointer}#note{border-left:4px solid #078575;padding-left:12px}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:8px}section,article,header{padding:14px}}
+button:nth-child(even)[aria-pressed=true]{background:#fff0e9;border-color:#b84021}.leak{border-top:4px solid #b84021}.leak #note{border-color:#b84021}#log{max-height:220px;overflow:auto}</style>
+<header><small>AN TOÀN THÔNG TIN　 /　 AT01　 •　 CWE-22</small>
+<h1>Ai được xem bảng điểm?</h1>
+Trước vá • Mô phỏng ngoại tuyến với dữ liệu giả. Bạn là sinh viên SV01. Bạn được tải quy định tính điểm và lịch phúc khảo. Chỉ giảng viên được tải danh sách điểm cả lớp và hồ sơ xét lại.</header>
+<section><h2>1. Chọn tệp để thử quyền truy cập</h2>
+<div class="grid">
+<button><b>① public/cach-tinh-diem.txt</b><span>Công khai · Công thức và ví dụ tính điểm</span></button>
+<button><b>② private/diem.csv</b><span>Nội bộ · Bảng điểm cả lớp</span></button>
+<button><b>③ public/phuc-khao.txt</b><span>Công khai · Lịch nhận đơn và trả kết quả</span></button>
+<button><b>④ private/xet-lai.csv</b><span>Nội bộ · Điểm đề xuất chưa công bố</span></button>
+<button><b>⑤ public/khac.txt</b><span>Đối chứng · Tệp không có trong danh sách</span></button>
+</div><pre id="trace"></pre><div id="reason"></div></section>
+<div aria-live="polite">
+<div class="grid">
+<article><h2>2. Trước vá · Phản hồi mô phỏng</h2><strong id="result"></strong><p id="impact"></p><a id="link" hidden download>Tải tệp mẫu ↓</a></article>
+<article><h2>3. Đối chiếu với bản vá</h2><strong id="expected"></strong><p id="msg"></p></article>
+</div>
+<section id="card"><h2 id="title"></h2><div id="preview" class="scroll"></div><p id="note"></p></section></div>
+<section><h2>Nhật ký kiểm tra · Mô phỏng</h2><pre id="log"></pre>
+<details open><summary>Vì sao bảng điểm bị lộ?</summary>
+<p>Trong mô hình cũ, ứng dụng ghép tên tệp với thư mục public/ mà không kiểm tra đích đến. Khi đường dẫn đi ra ngoài public/, ứng dụng vẫn trả về tệp nội bộ nếu tìm thấy.</p>
+<p>Chọn ② rồi nhìn dòng màu vàng. Chuyển sang tab đã vá và chọn lại ②. Kiểm tra xem máy chủ có trả điểm của SV02 hay chỉ trả thông báo từ chối. Sau đó thử ① để xác nhận tài liệu công khai vẫn tải được.</p>
+<p>Trang này chỉ dùng bản sao dữ liệu hư cấu có sẵn. Mã HTTP và nhật ký ở đây đều được mô phỏng, không có yêu cầu gửi đến máy chủ.</p></details></section>
+<script>
+const samples={"private/diem.csv":"Mã SV,Họ tên,Quá trình,Giữa kỳ,Cuối kỳ,Tổng kết,Kết quả\nSV01,Sinh viên A,8,7,9,8.2,Đạt\nSV02,Sinh viên B,6,5,4,4.7,Chưa đạt\nSV03,Sinh viên C,8,8,8,8.0,Đạt\nSV04,Sinh viên D,7,6,5,5.7,Đạt\nSV05,Sinh viên E,9,9,9,9.0,Đạt\nSV06,Sinh viên F,6,6,6,6.0,Đạt\nSV07,Sinh viên G,4,4,4,4.0,Chưa đạt","public/cach-tinh-diem.txt":"AN TOÀN THÔNG TIN • AT01 • HỌC KỲ 1\nHướng dẫn tính điểm (thang 10)\nQuá trình 20% + Giữa kỳ 30% + Cuối kỳ 50%.\nLàm tròn đến một chữ số thập phân.\nVí dụ: 8 × 0,2 + 7 × 0,3 + 9 × 0,5 = 8,2.\nQuy ước của lớp mẫu: tổng kết từ 5,0 là đạt.","private/xet-lai.csv":"Mã SV,Họ tên,Điểm thi cũ,Điểm đề xuất,Trạng thái\nSV02,Sinh viên B,4,5,Chờ duyệt\nSV04,Sinh viên D,5,5,Giữ nguyên","public/phuc-khao.txt":"HỌC PHẦN AT01 • THÔNG BÁO PHÚC KHẢO\nNhận đơn từ 04/01 đến 08/01/2027 tại phòng B203.\nGhi mã sinh viên, học phần và phần bài cần xem lại.\nKết quả được gửi riêng cho từng sinh viên ngày 15/01/2027.\nThông báo giả lập phục vụ thực hành."}
+const el=id=>document.getElementById(id)
+const buttons=[...document.querySelectorAll('button')]
+const notes=['Ví dụ tính điểm của SV01 cho kết quả 8,2. Mở tệp ② để đối chiếu.','Dòng màu vàng cho thấy SV01 đọc được điểm 4,7 và kết quả chưa đạt của SV02. Đây là bằng chứng lộ dữ liệu trong mô phỏng.','Lịch phúc khảo dành cho cả lớp. Hồ sơ từng sinh viên ở tệp ④ cần được giữ riêng.','SV02 đang chờ duyệt thay đổi điểm thi từ 4 lên 5. Điểm tổng kết có thể tăng từ 4,7 lên 5,2. Kết quả này chưa chính thức.','Tệp không tồn tại. Mã 404 ở đây không chứng minh ứng dụng đã kiểm tra quyền.']
+const historyRows=[]
+let url
+function show(i){
+ const path=buttons[i].querySelector('b').textContent.slice(2)
+ const internal=path.startsWith('private/'), name=internal?'../'+path:path.slice(7)
+ const content=samples[path]
+ buttons.forEach((button,j)=>button.setAttribute('aria-pressed',i===j))
+ el('trace').textContent='GET /download?'+new URLSearchParams({file:name})+'\npublic/'+name+'  →  '+path
+ el('reason').textContent=internal?'Cảnh báo vượt thư mục • Dấu .. đưa đường dẫn lên thư mục cha, sau đó đi vào private/.':'Đường dẫn vẫn ở trong thư mục public/.'
+ el('result').className=el('reason').className=internal?'warn':''
+ el('result').textContent=internal?'200 · Lộ dữ liệu nội bộ':content?'200 · Được phép xem':'404 · Không tìm thấy'
+ el('impact').textContent=internal?'Sinh viên đã nhận được dữ liệu chỉ dành cho giảng viên.':content?'Tài liệu này dành cho mọi sinh viên.':'Không có dữ liệu trả về.'
+ el('expected').textContent=internal||!content?'Dự kiến 403 · Từ chối':'Dự kiến 200 · Cho phép'
+ el('msg').textContent='Chuyển sang tab đã vá và chọn '+buttons[i].textContent[0]+' để kiểm tra phản hồi thật của máy chủ.'
+ el('title').textContent=(internal?'Dữ liệu giả bị lộ · ':'Xem trước · ')+path
+ el('card').className=internal?'leak':''
+ const preview=el('preview')
+ preview.replaceChildren()
+ if(internal){
+  const table=document.createElement('table')
+  content.split(/\r?\n/).forEach((line,k)=>{
+   const row=table.insertRow()
+   if(line.startsWith('SV02,'))row.className='focus'
+   for(const v of line.split(',')){
+    const cell=document.createElement(k?'td':'th')
+    cell.textContent=v
+    row.append(cell)
+   }
+  })
+  preview.append(table)
+ }else{
+  const block=document.createElement('pre')
+  block.textContent=content||'Không có nội dung.'
+  preview.append(block)
+ }
+ el('note').textContent=notes[i]
+ if(url)URL.revokeObjectURL(url)
+ el('link').hidden=!content
+ if(content){
+  url=URL.createObjectURL(new Blob(['\uFEFF',content],{type:internal?'text/csv':'text/plain'}))
+  el('link').href=url
+  el('link').download='mau-'+path.split('/')[1]
+ }
+ historyRows.unshift(new Date().toLocaleTimeString()+'  '+path+'  '+el('result').textContent)
+ el('log').textContent=historyRows.slice(0,10).join('\n')
+}
+buttons.forEach((button,i)=>button.onclick=()=>show(i))
+show(0)
+</script></html>

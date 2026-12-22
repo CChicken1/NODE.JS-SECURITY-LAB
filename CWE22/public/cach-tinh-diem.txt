@@ -1,0 +1,6 @@
+﻿AN TOÀN THÔNG TIN • AT01 • HỌC KỲ 1
+Hướng dẫn tính điểm (thang 10)
+Quá trình 20% + Giữa kỳ 30% + Cuối kỳ 50%.
+Làm tròn đến một chữ số thập phân.
+Ví dụ: 8 × 0,2 + 7 × 0,3 + 9 × 0,5 = 8,2.
+Quy ước của lớp mẫu: tổng kết từ 5,0 là đạt.
